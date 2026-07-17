@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>File Integrity Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanline"></div>
+
+<main class="wrap">
+  <header class="head">
+    <div class="tag">SHA-256 · CLIENT-SIDE · NO UPLOAD</div>
+    <h1>File Integrity Checker</h1>
+    <p class="sub">Verify a file hasn't been altered by comparing its cryptographic fingerprint.</p>
+  </header>
+
+  <section class="panel" id="drop">
+    <input type="file" id="fileInput" hidden>
+    <div class="drop-inner" id="dropInner">
+      <div class="drop-icon">⇩</div>
+      <div class="drop-text">Drop a file here or <span class="link">browse</span></div>
+      <div class="drop-hint">Nothing leaves your browser</div>
+      <div class="quote" id="quote">Security isn’t a wall, it’s a mindset.</div>
+    </div>
+  </section>
+
+  <div class="algo-row">
+    <label>Algorithm</label>
+    <select id="algoSelect">
+      <option value="SHA-256" selected>SHA-256</option>
+      <option value="SHA-1">SHA-1</option>
+      <option value="SHA-384">SHA-384</option>
+      <option value="SHA-512">SHA-512</option>
+    </select>
+  </div>
+
+  <section class="result" id="result" hidden>
+    <div class="file-row">
+      <div class="file-name" id="fileName"></div>
+      <div class="file-size" id="fileSize"></div>
+    </div>
+
+    <div class="hash-row">
+      <label>Computed hash</label>
+      <div class="hash-box" id="computedHash"></div>
+    </div>
+
+    <div class="hash-row">
+      <label>Expected hash <span class="opt">(optional)</span></label>
+      <input type="text" id="expectedHash" placeholder="paste a hash to compare">
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="scan-meta" id="scanMeta"></div>
+
+    <div class="btn-row">
+      <button class="reset" id="downloadBtn">Download report</button>
+      <button class="reset" id="resetBtn">Check another file</button>
+    </div>
+  </section>
+
+  <section class="panel compare-panel" id="comparePanel">
+    <div class="compare-title">Compare two files</div>
+    <div class="compare-grid">
+      <div class="compare-slot" id="slotA">
+        <input type="file" id="fileA" hidden>
+        <div class="slot-inner">
+          <div class="slot-label">File A</div>
+          <div class="slot-name" id="nameA">Click to select</div>
+        </div>
+      </div>
+      <div class="compare-slot" id="slotB">
+        <input type="file" id="fileB" hidden>
+        <div class="slot-inner">
+          <div class="slot-label">File B</div>
+          <div class="slot-name" id="nameB">Click to select</div>
+        </div>
+      </div>
+    </div>
+    <div class="status" id="compareStatus"></div>
+  </section>
+
+  <section class="history-panel">
+    <div class="history-title">Scan history</div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
